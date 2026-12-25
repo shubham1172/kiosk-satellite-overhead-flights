@@ -1,0 +1,273 @@
+{
+  "type": "vector",
+  "let": {
+    "accent": "=color(config.accent || (skin.dark ? '#7ab7d2' : '#1d7193'))",
+    "amber": "=skin.dark ? '#e3ae63' : '#a86a10'",
+    "green": "=skin.dark ? '#83b99a' : '#35754f'",
+
+    "flights": "=entity.attributes.flights",
+    "total": "=flights != null ? len(flights) : 0",
+    "mode": "=entity == null || entity.unavailable || flights == null ? 'offline' : total > 0 ? 'live' : 'clear'",
+    "tone": "=mode == 'offline' ? color(skin.muted) : accent",
+
+    "lat0": "=attr(config.center, 'latitude')",
+    "lon0": "=attr(config.center, 'longitude')",
+    "km": "=config.units == 'imperial' ? 0.621371 : 1",
+    "offsets": "=map(flights, f => [f, ((f.longitude - lon0 + 540) % 360 - 180) * 111.32 * cos(lat0), (f.latitude - lat0) * 110.57])",
+    "planes": "=map(offsets, p => [p[0], p[1], p[2], sqrt(p[1] * p[1] + p[2] * p[2]) ?? num(p[0].distance) ?? 99999])",
+    "ranked": "=map(planes, p => [p, count(planes, q => q[3] < p[3] || q[3] == p[3] && str(q[0].id) < str(p[0].id))])",
+    "nearest": "=map(slice([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 0, total), n => find(ranked, r => r[1] == n))",
+    "sorted": "=config.nearest_first && all(nearest, r => r != null) ? map(nearest, r => r[0]) : planes",
+    "placed": "=filter(planes, p => p[1] != null && p[2] != null)",
+    "range": "=config.range > 0 ? config.range : find([5, 10, 15, 20, 30, 40, 50, 75, 100, 150, 200, 300, 500], r => all(placed, p => p[3] * km <= r)) ?? 500",
+
+    "named": "=map(slice(sorted, 0, config.max_flights), p => [p[0], find([p[0].flight_number, p[0].callsign], v => v && v != 'BLOCKED'), contains([p[0].flight_number, p[0].callsign, p[0].airline, p[0].aircraft_registration], 'BLOCKED')])",
+    "rows": "=map(named, p => [p[1] ?? (p[2] ? 'Private aircraft' : 'Unknown flight'), filter([p[0].airline, p[2] ? null : (p[0].aircraft_model || p[0].aircraft_code)], v => v && v != 'BLOCKED'), p[0].airport_origin_code_iata || null, p[0].airport_destination_code_iata || null, p[0].on_ground ? 'GROUND' : num(p[0].altitude) > 0 ? (config.units == 'metric' ? round(p[0].altitude * 0.3048) + ' M' : p[0].altitude >= 1000 ? fixed(p[0].altitude / 1000, 1) + 'K FT' : round(p[0].altitude) + ' FT') : '--', num(p[0].ground_speed) > 0 ? (config.units == 'metric' ? round(p[0].ground_speed * 1.852) + ' KM/H' : config.units == 'imperial' ? round(p[0].ground_speed * 1.15078) + ' MPH' : round(p[0].ground_speed) + ' KT') : '--', num(p[0].heading) != null ? round(p[0].heading) + '°' : '--', p[2] ? 'Route not shared' : 'Route unknown'])",
+
+    "plane": "M0 -11 C1.2 -11 1.8 -9.4 1.8 -7.6 L1.8 -3.2 L10.6 2.6 L10.6 5 L1.8 2.2 L1.8 7 L4.4 9 L4.4 10.8 L0 9.6 L-4.4 10.8 L-4.4 9 L-1.8 7 L-1.8 2.2 L-10.6 5 L-10.6 2.6 L-1.8 -3.2 L-1.8 -7.6 C-1.8 -9.4 -1.2 -11 0 -11 Z",
+
+    "message": "=mode == 'clear' ? ['Nothing overhead right now', 'Went quiet ' + ago(entity.last_changed)] : entity == null ? ['Waiting for flight data', \"Check the sensor in this card's settings\"] : entity.unavailable ? ['Flight data unavailable', 'Waiting for FlightRadar24 in Home Assistant'] : ['No flight list here', 'Pick the FlightRadar24 Current in area sensor']",
+    "badge": "=mode == 'live' ? ['LIVE', 56, accent] : mode == 'clear' ? ['CLEAR', 66, green] : ['OFFLINE', 78, skin.muted]"
+  },
+  "channels": {
+    "sweep": {"from": 0, "to": 360, "period": 7000, "while": "=config.motion && config.radar && mode != 'offline'"}
+  },
+  "ops": [
+    {
+      "type": "repeat",
+      "items": "=config.radar && box.w >= 340 && box.h >= 120 ? [min(box.h - 66, box.w * 0.34, 280) / 2] : []",
+      "as": "R",
+      "ops": [
+        {
+          "type": "group",
+          "translate": "=[16 + R, (box.h - (total > 0 ? 34 : 0)) / 2]",
+          "ops": [
+            {"type": "circle", "cx": 0, "cy": 0, "r": "=R", "fill": "=alpha(tone, 0.05)", "stroke": "=alpha(tone, 0.35)", "width": 1},
+            {"type": "circle", "cx": 0, "cy": 0, "r": "=R * 2 / 3", "stroke": "=alpha(tone, 0.2)", "width": 1},
+            {"type": "circle", "cx": 0, "cy": 0, "r": "=R / 3", "stroke": "=alpha(tone, 0.2)", "width": 1},
+            {"type": "line", "x1": "=0 - R", "y1": 0, "x2": "=R", "y2": 0, "stroke": "=alpha(tone, 0.14)", "width": 1},
+            {"type": "line", "x1": 0, "y1": "=0 - R", "x2": 0, "y2": "=R", "stroke": "=alpha(tone, 0.14)", "width": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "items": "=config.motion && config.radar && mode != 'offline' && box.w >= 340 && box.h >= 120 ? [min(box.h - 66, box.w * 0.34, 280) / 2] : []",
+      "as": "R",
+      "ops": [
+        {
+          "type": "group",
+          "translate": "=[16 + R, (box.h - (total > 0 ? 34 : 0)) / 2]",
+          "rotate": "=anim.sweep",
+          "ops": [
+            {
+              "type": "repeat",
+              "items": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+              "as": "i",
+              "ops": [
+                {"type": "arc", "cx": 0, "cy": 0, "r": "=R / 2", "start": "=0 - 95 - i * 5", "sweep": 5, "stroke": "=alpha(accent, 0.24 * (1 - i / 10))", "width": "=R", "cap": "butt"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "items": "=config.radar && box.w >= 340 && box.h >= 120 ? [min(box.h - 66, box.w * 0.34, 280) / 2] : []",
+      "as": "R",
+      "ops": [
+        {
+          "type": "group",
+          "translate": "=[16 + R, (box.h - (total > 0 ? 34 : 0)) / 2]",
+          "ops": [
+            {"type": "circle", "cx": 0, "cy": 0, "r": 3, "fill": "=tone"},
+            {"type": "text", "x": 0, "y": "=5 - R", "align": "center", "text": "N", "size": 11, "weight": "medium", "fill": "skin.muted"},
+            {"type": "text", "x": "=R - 6", "y": 0, "align": "end", "baseline": "middle", "text": "E", "size": 11, "weight": "medium", "fill": "skin.muted"},
+            {"type": "text", "x": 0, "y": "=R - 5", "align": "center", "baseline": "bottom", "visible": "=len(placed) > 0", "text": "=range + (config.units == 'imperial' ? ' mi' : ' km')", "size": 11, "weight": "medium", "fill": "skin.muted"},
+            {
+              "type": "repeat",
+              "items": "=placed",
+              "as": "p",
+              "ops": [
+                {
+                  "type": "group",
+                  "translate": "=[p[1] * (R - 10) / max(range / km, p[3]), 0 - p[2] * (R - 10) / max(range / km, p[3])]",
+                  "rotate": "=num(p[0].heading) ?? 0",
+                  "opacity": "=p[3] * km > range ? 0.5 : 1",
+                  "ops": [
+                    {"type": "circle", "cx": 0, "cy": 0, "r": 12, "fill": "=alpha(accent, 0.16)"},
+                    {"type": "circle", "cx": 0, "cy": 0, "r": 4.5, "fill": "=accent", "visible": "=num(p[0].heading) == null"},
+                    {"type": "group", "scale": 0.75, "visible": "=num(p[0].heading) != null", "ops": [{"type": "path", "d": "=plane", "fill": "=accent"}]}
+                  ]
+                }
+              ]
+            },
+            {"type": "text", "x": -10, "y": "=R + 22", "align": "end", "baseline": "middle", "visible": "=total > 0", "text": "=pad(total, 2)", "size": 24, "weight": "medium", "fill": "skin.text"},
+            {"type": "text", "x": -3, "y": "=R + 16", "baseline": "middle", "visible": "=total > 0", "text": "AIRCRAFT", "size": 10, "weight": "semibold", "fill": "skin.muted"},
+            {"type": "text", "x": -3, "y": "=R + 28", "baseline": "middle", "visible": "=total > 0", "text": "NEARBY", "size": 10, "weight": "semibold", "fill": "skin.muted"}
+          ]
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "items": "=[config.radar && box.w >= 340 && box.h >= 120 ? 36 + min(box.h - 66, box.w * 0.34, 280) : 16]",
+      "as": "left",
+      "ops": [
+        {
+          "type": "group",
+          "clip": {"x": "=left", "y": 0, "w": "=box.w - left - badge[1] - 26", "h": 46},
+          "ops": [
+            {"type": "text", "x": "=left", "y": 27, "baseline": "middle", "text": "=(config.title || 'Above you') + (left == 16 && total > 0 && box.w > 240 ? ' · ' + total : '')", "size": 17, "weight": "medium", "fill": "skin.text"}
+          ]
+        },
+        {"type": "rect", "x": "=box.w - 16 - badge[1]", "y": 16, "w": "=badge[1]", "h": 22, "r": 11, "fill": "=alpha(badge[2], 0.1)", "stroke": "=alpha(badge[2], 0.3)", "width": 1},
+        {"type": "circle", "cx": "=box.w - 5 - badge[1]", "cy": 27, "r": 3, "fill": "=badge[2]"},
+        {"type": "text", "x": "=box.w + 3 - badge[1]", "y": 27, "baseline": "middle", "text": "=badge[0]", "size": 11, "weight": "semibold", "fill": "=badge[2]"},
+
+        {
+          "type": "group",
+          "visible": "=total == 0 || mode == 'offline'",
+          "translate": "=[left, (box.h + 22) / 2]",
+          "clip": {"x": 0, "y": -40, "w": "=box.w - left - 12", "h": 80},
+          "ops": [
+            {"type": "text", "x": 0, "y": -3, "baseline": "bottom", "text": "=message[0]", "size": "=min(24, (box.w - left) / 14)", "weight": "medium", "fill": "skin.text"},
+            {"type": "text", "x": 0, "y": 5, "text": "=message[1]", "size": "=min(14, (box.w - left) / 22)", "fill": "skin.muted"}
+          ]
+        },
+
+        {
+          "type": "repeat",
+          "items": "=mode == 'live' ? [max(1, min(len(rows), floor((box.h - 56) / 62)))] : []",
+          "as": "fit",
+          "ops": [
+            {
+              "type": "repeat",
+              "items": "=slice(rows, 0, fit)",
+              "as": "r",
+              "ops": [
+                {
+                  "type": "repeat",
+                  "items": "=[[box.w - left - 16, min((box.h - 56) / fit - 8, 210), index]]",
+                  "as": "c",
+                  "ops": [
+                    {
+                      "type": "group",
+                      "translate": "=[left, 48 + c[2] * (c[1] + 8)]",
+                      "clip": {"x": -1, "y": -1, "w": "=c[0] + 2", "h": "=c[1] + 2"},
+                      "ops": [
+                        {"type": "rect", "x": 0, "y": 0, "w": "=c[0]", "h": "=c[1]", "r": 12, "fill": "=alpha(accent, 0.06)", "stroke": "=alpha(accent, 0.2)", "width": 1},
+
+                        {
+                          "type": "group",
+                          "visible": "=c[1] < 88",
+                          "translate": "=[0, c[1] * 0.33]",
+                          "ops": [
+                            {"type": "text", "x": 12, "y": 0, "baseline": "middle", "text": "=r[0]", "size": 16, "weight": "medium", "fill": "skin.text"},
+                            {
+                              "type": "repeat",
+                              "items": "=[[22 + len(r[0]) * 9.4, floor((c[0] - len(r[0]) * 9.4 - 134) / (upper(r[1][0]) == r[1][0] ? 7.9 : 6.3))]]",
+                              "as": "a",
+                              "ops": [
+                                {
+                                  "type": "group",
+                                  "visible": "=a[1] > 4 && len(r[1]) > 0",
+                                  "clip": {"x": "=a[0]", "y": -12, "w": "=c[0] - a[0] - 116", "h": 24},
+                                  "ops": [
+                                    {"type": "text", "x": "=a[0]", "y": 1, "baseline": "middle", "text": "=len(r[1][0]) > a[1] ? slice(r[1][0], 0, a[1] - 1) + '…' : r[1][0]", "size": 12, "fill": "skin.muted"}
+                                  ]
+                                }
+                              ]
+                            },
+                            {"type": "text", "x": "=c[0] - 12", "y": 0, "align": "end", "baseline": "middle", "visible": "=!(r[2] || r[3]) && c[0] > 250", "text": "=r[7]", "size": 12, "fill": "skin.muted"},
+                            {
+                              "type": "group",
+                              "visible": "=r[2] || r[3]",
+                              "ops": [
+                                {"type": "text", "x": "=c[0] - 76", "y": 0, "align": "end", "baseline": "middle", "visible": "=c[0] > 200", "text": "=r[2] ?? '—'", "size": 15, "weight": "medium", "fill": "skin.text"},
+                                {"type": "group", "translate": "=[c[0] - 61, 0]", "rotate": 90, "scale": 0.62, "ops": [
+                                  {"type": "path", "d": "=plane", "fill": "=amber"}
+                                ]},
+                                {"type": "text", "x": "=c[0] - 12", "y": 0, "align": "end", "baseline": "middle", "text": "=r[3] ?? '—'", "size": 15, "weight": "medium", "fill": "skin.text"}
+                              ]
+                            }
+                          ]
+                        },
+
+                        {
+                          "type": "repeat",
+                          "items": "=c[1] < 88 ? [] : [clamp(min(c[1] / 105, c[0] / 270), 1, 1.6)]",
+                          "as": "k",
+                          "ops": [
+                            {"type": "text", "x": 14, "y": "=c[1] * (c[1] < 150 ? 0.2 : 0.16)", "baseline": "middle", "text": "=r[0]", "size": "=18 * k", "weight": "medium", "fill": "skin.text"},
+                            {"type": "text", "x": 14, "y": "=c[1] * 0.32", "baseline": "middle", "visible": "=c[1] >= 150 && len(r[1]) > 1", "text": "=r[1][1]", "size": "=12.5 * k", "fill": "skin.muted"},
+                            {
+                              "type": "repeat",
+                              "items": "=[[c[1] < 150 ? join(r[1], ' · ') : r[1][0], 26 + len(r[0]) * 10.5 * k]]",
+                              "as": "a",
+                              "ops": [
+                                {
+                                  "type": "repeat",
+                                  "items": "=[floor((c[0] - 14 - a[1]) / ((upper(a[0]) == a[0] ? 7.9 : 6.1) * k))]",
+                                  "as": "chars",
+                                  "ops": [
+                                    {
+                                      "type": "group",
+                                      "visible": "=chars > 4 && a[0]",
+                                      "clip": {"x": "=a[1]", "y": 0, "w": "=c[0] - 14 - a[1]", "h": "=c[1]"},
+                                      "ops": [
+                                        {"type": "text", "x": "=c[0] - 14", "y": "=c[1] * (c[1] < 150 ? 0.2 : 0.16) + 1", "align": "end", "baseline": "middle", "text": "=len(a[0]) > chars ? slice(a[0], 0, chars - 1) + '…' : a[0]", "size": "=12.5 * k", "fill": "skin.muted"}
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {"type": "text", "x": 14, "y": "=c[1] * (c[1] < 150 ? 0.52 : 0.58)", "baseline": "middle", "visible": "=!(r[2] || r[3])", "text": "=r[7]", "size": "=15 * k", "fill": "skin.muted"},
+                            {
+                              "type": "group",
+                              "visible": "=r[2] || r[3]",
+                              "translate": "=[0, c[1] * (c[1] < 150 ? 0.52 : 0.58)]",
+                              "ops": [
+                                {"type": "text", "x": 14, "y": 0, "baseline": "middle", "text": "=r[2] ?? '—'", "size": "=21 * k", "weight": "medium", "fill": "skin.text"},
+                                {"type": "line", "x1": "=20 + 48 * k", "y1": 0, "x2": "=c[0] / 2 - 15 * k", "y2": 0, "stroke": "=alpha(color(amber), 0.45)", "width": 1.5},
+                                {"type": "group", "translate": "=[c[0] / 2, 0]", "rotate": 90, "scale": "=0.8 * k", "ops": [
+                                  {"type": "path", "d": "=plane", "fill": "=amber"}
+                                ]},
+                                {"type": "line", "x1": "=c[0] / 2 + 15 * k", "y1": 0, "x2": "=c[0] - 20 - 48 * k", "y2": 0, "stroke": "=alpha(color(amber), 0.45)", "width": 1.5},
+                                {"type": "text", "x": "=c[0] - 14", "y": 0, "align": "end", "baseline": "middle", "text": "=r[3] ?? '—'", "size": "=21 * k", "weight": "medium", "fill": "skin.text"}
+                              ]
+                            }
+                          ]
+                        },
+
+                        {
+                          "type": "repeat",
+                          "items": "=c[1] < 88 ? [[1, 12, c[1] * 0.72]] : [[clamp(min(c[1] / 105, c[0] / 270), 1, 1.35), 14, c[1] * 0.84]]",
+                          "as": "m",
+                          "ops": [
+                            {
+                              "type": "repeat",
+                              "items": "=slice([['ALT', r[4], 0], ['SPD', r[5], c[0] < 245 ? 0.5 : 0.37], ['HDG', r[6], 0.74]], 0, c[0] < 200 ? 1 : c[0] < 245 ? 2 : 3)",
+                              "as": "fact",
+                              "ops": [
+                                {"type": "text", "x": "=m[1] + fact[2] * (c[0] - 2 * m[1])", "y": "=m[2]", "baseline": "middle", "text": "=fact[0]", "size": "=10 * m[0]", "weight": "semibold", "fill": "skin.muted"},
+                                {"type": "text", "x": "=m[1] + fact[2] * (c[0] - 2 * m[1]) + 26 * m[0]", "y": "=m[2]", "baseline": "middle", "text": "=fact[1]", "size": "=13 * m[0]", "fill": "skin.text"}
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

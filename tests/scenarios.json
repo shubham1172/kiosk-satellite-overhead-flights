@@ -1,0 +1,40 @@
+{
+  "several": {"flights": [
+    {"id": "3a10f001", "flight_number": "KL641", "callsign": "KLM641", "airline": "KLM", "airport_origin_code_iata": "AMS", "airport_destination_code_iata": "JFK", "altitude": 11425, "heading": 262, "ground_speed": 378, "aircraft_model": "Boeing 787-9 Dreamliner", "aircraft_code": "B789", "aircraft_registration": "PH-TST", "latitude": 52.03, "longitude": 3.86, "distance": 10.2, "on_ground": 0},
+    {"id": "3a10f002", "flight_number": "BA430", "callsign": "BAW430", "airline": "British Airways", "airport_origin_code_iata": "LHR", "airport_destination_code_iata": "AMS", "altitude": 8750, "heading": 74, "ground_speed": 291, "aircraft_model": "Airbus A320-251N", "aircraft_code": "A20N", "aircraft_registration": "G-TSTA", "latitude": 51.92, "longitude": 4.05, "distance": 9.5, "on_ground": 0},
+    {"id": "3a10f003", "flight_number": "BLOCKED", "callsign": "BLOCKED", "airline": "BLOCKED", "aircraft_model": "Gulfstream G650", "aircraft_registration": "BLOCKED", "altitude": 16400, "heading": 222, "ground_speed": 412, "latitude": 52.09, "longitude": 4.13, "distance": 13.4, "on_ground": 0},
+    {"id": "3a10f004", "flight_number": "SQ323", "callsign": "SIA323", "airline": "Singapore Airlines", "airport_origin_code_iata": "AMS", "airport_destination_code_iata": "SIN", "altitude": 34000, "heading": 118, "ground_speed": 486, "aircraft_model": "Airbus A350-941", "aircraft_registration": "9V-TST", "latitude": 51.86, "longitude": 3.84, "distance": 19.0, "on_ground": 0}
+  ]},
+  "one": {"flights": [
+    {"id": "3a10f002", "flight_number": "BA430", "callsign": "BAW430", "airline": "British Airways", "airport_origin_code_iata": "LHR", "airport_destination_code_iata": "AMS", "altitude": 8750, "heading": 74, "ground_speed": 291, "aircraft_model": "Airbus A320-251N", "latitude": 51.97, "longitude": 4.02, "distance": 3.6, "on_ground": 0}
+  ]},
+  "two": {"flights": [
+    {"id": "3a10f001", "flight_number": "KL641", "airline": "KLM", "airport_origin_code_iata": "AMS", "airport_destination_code_iata": "JFK", "altitude": 11425, "heading": 262, "ground_speed": 378, "aircraft_model": "Boeing 787-9 Dreamliner", "latitude": 52.03, "longitude": 3.86, "distance": 10.2, "on_ground": 0},
+    {"id": "3a10f002", "flight_number": "BA430", "airline": "British Airways", "airport_origin_code_iata": "LHR", "airport_destination_code_iata": "AMS", "altitude": 8750, "heading": 74, "ground_speed": 291, "aircraft_model": "Airbus A320-251N", "latitude": 51.92, "longitude": 4.05, "distance": 9.5, "on_ground": 0}
+  ]},
+  "private": {"flights": [
+    {"id": "3a10f003", "flight_number": "BLOCKED", "callsign": "BLOCKED", "airline": "BLOCKED", "aircraft_model": "Gulfstream G650", "aircraft_registration": "BLOCKED", "altitude": 16400, "heading": 222, "ground_speed": 412, "latitude": 52.05, "longitude": 4.06, "distance": 7.0, "on_ground": 0}
+  ]},
+  "missing": {"flights": [
+    {"id": "3a10f005", "flight_number": null, "callsign": "PHTST", "airline": null, "airport_origin_code_iata": null, "airport_destination_code_iata": "RTM", "altitude": 850, "heading": null, "ground_speed": 95, "aircraft_model": null, "aircraft_code": "C172", "latitude": 51.98, "longitude": 3.97, "distance": 3.0, "on_ground": 0},
+    {"id": "3a10f006", "flight_number": "", "callsign": "", "altitude": null, "ground_speed": null}
+  ]},
+  "none": {"flights": []},
+  "unavailable": {"state": "unavailable"},
+  "nolist": {"state": "3"},
+  "missingsensor": {"missing": true},
+  "busy": {"flights": [
+    {"id": "3a20f010", "flight_number": "AF1340", "callsign": "AF1340", "airline": "Air France", "airport_origin_code_iata": "CDG", "airport_destination_code_iata": "AMS", "altitude": 34200, "heading": 110, "ground_speed": 470, "aircraft_model": "Airbus A220-300", "aircraft_registration": "X-T010", "latitude": 52.2593, "longitude": 3.7071, "distance": 35.0, "on_ground": 0},
+    {"id": "3a20f009", "flight_number": "AY1305", "callsign": "AY1305", "airline": "Finnair", "airport_origin_code_iata": "HEL", "airport_destination_code_iata": "AMS", "altitude": 31100, "heading": 27, "ground_speed": 442, "aircraft_model": "Airbus A319-112", "aircraft_registration": "X-T009", "latitude": 51.94, "longitude": 3.5447, "distance": 31.9, "on_ground": 0},
+    {"id": "3a20f008", "flight_number": "VY8307", "callsign": "VY8307", "airline": "Vueling", "airport_origin_code_iata": "BCN", "airport_destination_code_iata": "AMS", "altitude": 28000, "heading": 304, "ground_speed": 414, "aircraft_model": "Airbus A320-271N", "aircraft_registration": "X-T008", "latitude": 51.7443, "longitude": 3.9198, "distance": 28.8, "on_ground": 0},
+    {"id": "3a20f007", "flight_number": "OR561", "callsign": "OR561", "airline": "TUI fly", "airport_origin_code_iata": "AMS", "airport_destination_code_iata": "LPA", "altitude": 24900, "heading": 221, "ground_speed": 386, "aircraft_model": "Boeing 787-8 Dreamliner", "aircraft_registration": "X-T007", "latitude": 51.87, "longitude": 4.3109, "distance": 25.7, "on_ground": 0},
+    {"id": "3a20f006", "flight_number": "QR8161", "callsign": "QR8161", "airline": "Qatar Airways Cargo", "airport_origin_code_iata": "DOH", "airport_destination_code_iata": "LUX", "altitude": 21800, "heading": 138, "ground_speed": 358, "aircraft_model": "Boeing 777-FDZ", "aircraft_registration": "X-T006", "latitude": 52.1113, "longitude": 4.2766, "distance": 22.6, "on_ground": 0},
+    {"id": "3a20f005", "flight_number": "HV5806", "callsign": "HV5806", "airline": "Transavia", "airport_origin_code_iata": "ALC", "airport_destination_code_iata": "RTM", "altitude": 18700, "heading": 55, "ground_speed": 330, "aircraft_model": "Airbus A321-252NX", "aircraft_registration": "X-T005", "latitude": 52.1737, "longitude": 3.9506, "distance": 19.5, "on_ground": 0},
+    {"id": "3a20f004", "flight_number": "DL47", "callsign": "DL47", "airline": "Delta Air Lines", "airport_origin_code_iata": "AMS", "airport_destination_code_iata": "ATL", "altitude": 15600, "heading": 332, "ground_speed": 302, "aircraft_model": "Airbus A330-941", "aircraft_registration": "X-T004", "latitude": 52.0334, "longitude": 3.7668, "distance": 16.4, "on_ground": 0},
+    {"id": "3a20f003", "flight_number": "EK149", "callsign": "EK149", "airline": "Emirates", "airport_origin_code_iata": "DXB", "airport_destination_code_iata": "AMS", "altitude": 12500, "heading": 249, "ground_speed": 274, "aircraft_model": "Airbus A380-861", "aircraft_registration": "X-T003", "latitude": 51.9027, "longitude": 3.8859, "distance": 13.3, "on_ground": 0},
+    {"id": "3a20f002", "flight_number": "U27885", "callsign": "U27885", "airline": "easyJet Europe", "airport_origin_code_iata": "BCN", "airport_destination_code_iata": "AMS", "altitude": 9400, "heading": 166, "ground_speed": 246, "aircraft_model": "Airbus A320-214", "aircraft_registration": "X-T002", "latitude": 51.9209, "longitude": 4.0767, "distance": 10.2, "on_ground": 0},
+    {"id": "3a20f001", "flight_number": "DY1254", "callsign": "DY1254", "airline": "Norwegian Air Shuttle", "airport_origin_code_iata": "OSL", "airport_destination_code_iata": "AMS", "altitude": 6300, "heading": 83, "ground_speed": 218, "aircraft_model": "Boeing 737 MAX 8", "aircraft_registration": "X-T001", "latitude": 52.0089, "longitude": 4.1026, "distance": 7.1, "on_ground": 0},
+    {"id": "3a20f000", "flight_number": "GEC8160", "callsign": "GEC8160", "airline": "LUFTHANSA CARGO AG", "airport_origin_code_iata": "FRA", "airport_destination_code_iata": "ORD", "altitude": 3200, "heading": 0, "ground_speed": 190, "aircraft_model": "Boeing 777-FBT", "aircraft_registration": "X-T000", "latitude": 52.0349, "longitude": 4.0151, "distance": 4.0, "on_ground": 0},
+    {"id": "3a20f100", "flight_number": "MP6161", "callsign": "MPH6161", "airline": "Martinair Cargo", "airport_origin_code_iata": "AMS", "airport_destination_code_iata": "MIA", "altitude": 0, "heading": 180, "ground_speed": 12, "aircraft_model": "Boeing 747-412F", "aircraft_registration": "BLOCKED", "latitude": 52.01, "longitude": 4.02, "distance": 1.8, "on_ground": 1}
+  ]}
+}

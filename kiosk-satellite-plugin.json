@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "overhead-flights",
+  "name": "Overhead Flights",
+  "version": "1.0.0",
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.12.28",
+  "description": "A native dashboard card for the aircraft above you: a radar with each one at its real bearing and distance, and a list with flight number, airline, route, altitude, speed and heading. Reads the FlightRadar24 integration in Home Assistant. No code.",
+  "author": "shubham1172",
+  "license": "MIT",
+  "icon": "icon.png",
+  "capabilities": ["dashboard.card"],
+  "settings": [],
+  "dashboard": {
+    "cards": [
+      {
+        "key": "overhead",
+        "name": "Overhead Flights",
+        "description": "A radar and a list of the aircraft in your FlightRadar24 area.",
+        "icon": "mdi:radar",
+        "group": "information",
+        "template": "cards/overhead.json",
+        "size": {"columns": 12, "rows": 4},
+        "settings": [
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "FlightRadar24 sensor",
+            "domains": ["sensor"],
+            "default": "sensor.flightradar24_current_in_area"
+          },
+          {"key": "title", "type": "text", "name": "Title", "placeholder": "Above you"},
+          {"key": "max_flights", "type": "number", "name": "Most flights to list", "min": 1, "max": 12, "step": 1, "default": 6},
+          {"key": "nearest_first", "type": "switch", "name": "Nearest first", "default": true},
+          {
+            "key": "units",
+            "type": "select",
+            "name": "Units",
+            "default": "aviation",
+            "options": [
+              {"value": "aviation", "label": "Feet, knots, kilometers"},
+              {"value": "metric", "label": "Meters, km/h, kilometers"},
+              {"value": "imperial", "label": "Feet, mph, miles"}
+            ]
+          },
+          {"key": "radar", "type": "switch", "name": "Radar", "default": true},
+          {
+            "key": "center",
+            "type": "entity",
+            "name": "Radar center",
+            "domains": ["zone", "person", "device_tracker"],
+            "default": "zone.home"
+          },
+          {"key": "range", "type": "number", "name": "Radar range (0 is automatic)", "min": 0, "max": 500, "step": 5, "default": 0},
+          {"key": "motion", "type": "switch", "name": "Radar sweep", "default": true},
+          {"key": "accent", "type": "color", "name": "Accent"}
+        ]
+      }
+    ]
+  }
+}
