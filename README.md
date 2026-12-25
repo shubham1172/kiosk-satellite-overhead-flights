@@ -29,9 +29,7 @@ The card is drawn by Kiosk Satellite itself, without a web page. The plugin has 
 
 ## Installation
 
-### From a repository release
-
-This works once the repository has a release. Until then, use the ZIP.
+### From this repository
 
 1. In Kiosk Satellite, open **Settings > Plugin Manager** and turn on **Enable Plugins**.
 2. Choose **Add plugin**, paste `https://github.com/shubham1172/kiosk-satellite-overhead-flights` and choose **Preview**.
@@ -39,9 +37,9 @@ This works once the repository has a release. Until then, use the ZIP.
 
 ### From a ZIP
 
-1. [Build the ZIP](#build-and-test).
+1. Download `overhead-flights-<version>.zip` from the [latest release](https://github.com/shubham1172/kiosk-satellite-overhead-flights/releases/latest), or [build it](#build-and-test).
 2. In Kiosk Satellite, open **Settings > Plugin Manager** and turn on **Enable Plugins**. You can do this on the kiosk or in Remote Admin.
-3. Choose **Developer Tools > Install from ZIP** and pick `dist/overhead-flights-1.0.0.zip`.
+3. Choose **Developer Tools > Install from ZIP** and pick the ZIP.
 4. Turn on **Overhead Flights** in the plugin list.
 
 ## Add the card
@@ -93,7 +91,7 @@ python3 tools/build.py                  # Writes the ZIP to dist/
 
 The card is one template, [`assets/cards/overhead.json`](assets/cards/overhead.json). The tests work out its values and layout for the made-up flights in [`tests/scenarios.json`](tests/scenarios.json). They do not draw it, so check visual changes in Kiosk Satellite.
 
-To publish, create a GitHub release with a tag such as `v1.0.0`. The Release workflow builds the plugin and attaches its files.
+To publish, create a GitHub release with a tag such as `v0.0.1`. The Release workflow builds the plugin and attaches its files.
 
 ## License
 
