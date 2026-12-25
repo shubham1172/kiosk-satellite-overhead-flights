@@ -29,9 +29,17 @@ The card is drawn by Kiosk Satellite itself, without a web page. The plugin has 
 
 ## Installation
 
-### From this repository
+### Community Plugins (Recommended)
 
-1. In Kiosk Satellite, open **Settings > Plugin Manager** and turn on **Enable Plugins**.
+Overhead Flights is listed in [Community Plugins](https://kiosksatellite.com/plugins/). Use the button below to open it in your Kiosk Satellite and install it.
+
+[![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=shubham1172/kiosk-satellite-overhead-flights)
+
+Or search for `Overhead Flights` in **Settings > Plugin Manager > Browse plugins** in Kiosk Satellite.
+
+### Manual
+
+1. Open **Settings > Plugin Manager** in Kiosk Satellite and turn on **Enable Plugins**.
 2. Choose **Add plugin**, paste `https://github.com/shubham1172/kiosk-satellite-overhead-flights` and choose **Preview**.
 3. Review the plugin, choose **Trust and install**, then turn it on.
 
