@@ -31,7 +31,7 @@ The card is drawn by Kiosk Satellite itself, without a web page. The plugin has 
 
 ### From a repository release
 
-This works once this repository is public and has a release.
+This works once the repository has a release. Until then, use the ZIP.
 
 1. In Kiosk Satellite, open **Settings > Plugin Manager** and turn on **Enable Plugins**.
 2. Choose **Add plugin**, paste `https://github.com/shubham1172/kiosk-satellite-overhead-flights` and choose **Preview**.
