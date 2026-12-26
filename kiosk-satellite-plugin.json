@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "overhead-flights",
   "name": "Overhead Flights",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.28",
   "description": "A native dashboard card for the aircraft above you: a radar with each one at its real bearing and distance, and a list with flight number, airline, route, altitude, speed and heading. Reads the FlightRadar24 integration in Home Assistant. No code.",

@@ -25,7 +25,7 @@ The card is drawn by Kiosk Satellite itself, without a web page. The plugin has 
 ## Requirements
 
 - Kiosk Satellite 2026.12.28 or later, connected to Home Assistant.
-- The [FlightRadar24 integration](https://github.com/AlexandrErohin/home-assistant-flightradar24) in Home Assistant. Its **Current in area** sensor supplies the flights. The integration's radius and altitude limits decide which aircraft count as overhead.
+- The [FlightRadar24 integration](https://github.com/AlexandrErohin/home-assistant-flightradar24) in Home Assistant. See [Set up the flight sensor](#set-up-the-flight-sensor).
 
 ## Installation
 
@@ -50,6 +50,19 @@ Or search for `Overhead Flights` in **Settings > Plugin Manager > Browse plugins
 3. Choose **Developer Tools > Install from ZIP** and pick the ZIP.
 4. Turn on **Overhead Flights** in the plugin list.
 
+## Set up the flight sensor
+
+The card reads a sensor that the FlightRadar24 integration creates. You don't need to create it yourself.
+
+1. Install the [FlightRadar24 integration](https://github.com/AlexandrErohin/home-assistant-flightradar24#-installation) in Home Assistant.
+2. Open **Settings > Devices & services**, choose **Add integration** and pick **Flightradar24**.
+3. Check the location and set the radius. **The radius is in meters and starts at 1000 (1 km), which is usually too small to catch any flights.** Try 25000 for 25 km.
+4. In **Developer Tools > States**, find `sensor.flightradar24_current_in_area`. Its state is the number of aircraft, and it has a `flights` attribute. It can stay at 0 for a few minutes after setup.
+
+The card uses this sensor by default. If yours has a different name, pick it under **FlightRadar24 sensor** in the card's settings.
+
+To change the radius later, or to limit the altitude, open the integration in **Devices & services** and choose **Configure**.
+
 ## Add the card
 
 Edit a native dashboard, choose **Add card** and pick **Overhead Flights**. To add it as code:
@@ -66,7 +79,7 @@ Edit a native dashboard, choose **Add card** and pick **Overhead Flights**. To a
 
 | Setting | Key | Default | What it does |
 | --- | --- | --- | --- |
-| FlightRadar24 sensor | `entity` | `sensor.flightradar24_current_in_area` | The sensor with the flights |
+| FlightRadar24 sensor | `entity` | `sensor.flightradar24_current_in_area` | The integration's **Current in area** sensor. See [Set up the flight sensor](#set-up-the-flight-sensor) |
 | Title | `title` | Above you | The heading |
 | Most flights to list | `max_flights` | 6 | 1 to 12. The card shows fewer when they do not fit |
 | Nearest first | `nearest_first` | On | Off keeps FlightRadar24's order |
@@ -79,6 +92,7 @@ Edit a native dashboard, choose **Add card** and pick **Overhead Flights**. To a
 
 ## Good to know
 
+- If the card always says "Nothing overhead right now", the integration's radius is probably too small. See [Set up the flight sensor](#set-up-the-flight-sensor).
 - An aircraft without a position is listed but is not on the radar. One without a heading is a dot.
 - "Went quiet" counts from the sensor's last change, so it starts again when Home Assistant restarts.
 - The card's text is in English.
